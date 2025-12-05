@@ -5,7 +5,7 @@ import TextEditor from './TextEditor';
 import FileUpload from './FileUpload';
 import AITools from './AITools';
 import NudgeBanner from './NudgeBanner';
-import { StepStatus } from '../../types';
+import { StepStatus, UploadedFile } from '../../types';
 
 interface TaskColumnProps {
   stepStatus: StepStatus;
@@ -13,7 +13,7 @@ interface TaskColumnProps {
 
 export default function TaskColumn({ stepStatus }: TaskColumnProps) {
   const [editorContent, setEditorContent] = useState('');
-  const [uploadedFile, setUploadedFile] = useState(null);
+  const [uploadedFile, setUploadedFile] = useState<UploadedFile | null>(null);
   const [showNudge, setShowNudge] = useState(
     stepStatus === 'finished' || stepStatus === 'rescue'
   );

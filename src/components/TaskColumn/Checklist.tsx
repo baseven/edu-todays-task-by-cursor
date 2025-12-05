@@ -16,7 +16,7 @@ const initialItems: ChecklistItem[] = [
   { id: '7', text: 'Провести финальную проверку с KenAI', status: 'unchecked' },
 ];
 
-export default function Checklist({ stepStatus }: ChecklistProps) {
+export default function Checklist({ stepStatus: _stepStatus }: ChecklistProps) {
   const [items, setItems] = useState<ChecklistItem[]>(initialItems);
   const [expandedItems, setExpandedItems] = useState<Set<string>>(new Set());
 

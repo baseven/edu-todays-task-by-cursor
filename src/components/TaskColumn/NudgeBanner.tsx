@@ -1,4 +1,4 @@
-import { X, AlertCircle, CheckCircle2 } from 'lucide-react';
+import { X, AlertCircle } from 'lucide-react';
 import { StepStatus } from '../../types';
 
 interface NudgeBannerProps {

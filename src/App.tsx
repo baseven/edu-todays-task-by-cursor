@@ -4,7 +4,7 @@ import { StepStatus, StepType } from './types';
 
 function App() {
   const [stepStatus, setStepStatus] = useState<StepStatus>('active');
-  const [stepType, setStepType] = useState<StepType>('sprint');
+  const [stepType] = useState<StepType>('sprint');
 
   return (
     <TodayTaskPage 

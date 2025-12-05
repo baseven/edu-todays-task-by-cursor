@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Upload, File, X, Download, AlertCircle } from 'lucide-react';
+import { Upload, X, Download, AlertCircle } from 'lucide-react';
 import { StepStatus, UploadedFile } from '../../types';
 
 interface FileUploadProps {
@@ -8,7 +8,7 @@ interface FileUploadProps {
   stepStatus: StepStatus;
 }
 
-export default function FileUpload({ uploadedFile, onFileChange, stepStatus }: FileUploadProps) {
+export default function FileUpload({ uploadedFile, onFileChange, stepStatus: _stepStatus }: FileUploadProps) {
   const [error, setError] = useState<string | null>(null);
   const [isDragging, setIsDragging] = useState(false);
 

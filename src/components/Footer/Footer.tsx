@@ -9,8 +9,8 @@ interface FooterProps {
 }
 
 export default function Footer({ stepStatus, onStatusChange }: FooterProps) {
-  const [ready, setReady] = useState(false);
-  const [selectedAction, setSelectedAction] = useState<ActionType | null>(null);
+  const [ready] = useState(false);
+  const [_selectedAction, setSelectedAction] = useState<ActionType | null>(null);
 
   const handleAction = (action: ActionType) => {
     setSelectedAction(action);

@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { X, ChevronUp } from 'lucide-react';
+import { X } from 'lucide-react';
 import KenAIChat from './KenAIChat';
 
 interface KenAIBottomSheetProps {
