@@ -9,9 +9,11 @@ import { StepStatus, UploadedFile } from '../../types';
 
 interface TaskColumnProps {
   stepStatus: StepStatus;
+  onChecklistChange?: (completed: number, total: number) => void;
+  onUploadChange?: (hasFile: boolean) => void;
 }
 
-export default function TaskColumn({ stepStatus }: TaskColumnProps) {
+export default function TaskColumn({ stepStatus, onChecklistChange, onUploadChange }: TaskColumnProps) {
   const [editorContent, setEditorContent] = useState('');
   const [uploadedFile, setUploadedFile] = useState<UploadedFile | null>(null);
   const [showNudge, setShowNudge] = useState(
@@ -32,7 +34,10 @@ export default function TaskColumn({ stepStatus }: TaskColumnProps) {
       <TaskDescription stepStatus={stepStatus} />
 
       {/* Чек-лист */}
-      <Checklist stepStatus={stepStatus} />
+      <Checklist 
+        stepStatus={stepStatus} 
+        onProgressChange={onChecklistChange}
+      />
 
       {/* Рабочая текстовая зона */}
       <TextEditor 
@@ -50,7 +55,10 @@ export default function TaskColumn({ stepStatus }: TaskColumnProps) {
       {/* Загрузка файлов */}
       <FileUpload 
         uploadedFile={uploadedFile}
-        onFileChange={setUploadedFile}
+        onFileChange={(file) => {
+          setUploadedFile(file);
+          onUploadChange?.(Boolean(file));
+        }}
         stepStatus={stepStatus}
       />
     </div>

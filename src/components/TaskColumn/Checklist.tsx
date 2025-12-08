@@ -4,6 +4,7 @@ import { StepStatus, ChecklistItem, ChecklistItemStatus } from '../../types';
 
 interface ChecklistProps {
   stepStatus: StepStatus;
+  onProgressChange?: (completed: number, total: number) => void;
 }
 
 const initialItems: ChecklistItem[] = [
@@ -16,7 +17,7 @@ const initialItems: ChecklistItem[] = [
   { id: '7', text: 'Провести финальную проверку с KenAI', status: 'unchecked' },
 ];
 
-export default function Checklist({ stepStatus: _stepStatus }: ChecklistProps) {
+export default function Checklist({ stepStatus: _stepStatus, onProgressChange }: ChecklistProps) {
   const [items, setItems] = useState<ChecklistItem[]>(initialItems);
   const [expandedItems, setExpandedItems] = useState<Set<string>>(new Set());
 
@@ -46,6 +47,10 @@ export default function Checklist({ stepStatus: _stepStatus }: ChecklistProps) {
 
   const completedCount = items.filter(i => i.status === 'checked').length;
   const totalCount = items.length;
+
+  useEffect(() => {
+    onProgressChange?.(completedCount, totalCount);
+  }, [completedCount, totalCount, onProgressChange]);
 
   const [isMobile, setIsMobile] = useState(false);
 

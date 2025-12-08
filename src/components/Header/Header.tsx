@@ -36,7 +36,7 @@ export default function Header({ stepStatus, stepType, onKenAIClick }: HeaderPro
   const totalSteps = 7; // всего шагов
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-white border-b border-gray-200 shadow-sm">
+    <header className="sticky top-0 z-40 border-b border-gray-200 bg-white/95 shadow-sm backdrop-blur">
       <div className="px-4 py-3">
         <div className="flex items-center justify-between gap-4 flex-wrap">
           {/* Левая часть: Навигация */}

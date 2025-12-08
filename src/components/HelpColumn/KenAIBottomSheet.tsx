@@ -1,16 +1,22 @@
 import { useState, useEffect } from 'react';
 import { X } from 'lucide-react';
 import KenAIChat from './KenAIChat';
+import ExamplesSection from './ExamplesSection';
+import TemplatesSection from './TemplatesSection';
+import QuickChecks from './QuickChecks';
+import { StepStatus } from '../../types';
 
 interface KenAIBottomSheetProps {
   isOpen: boolean;
   onClose: () => void;
+  stepStatus: StepStatus;
 }
 
-export default function KenAIBottomSheet({ isOpen, onClose }: KenAIBottomSheetProps) {
+export default function KenAIBottomSheet({ isOpen, onClose, stepStatus }: KenAIBottomSheetProps) {
   const [dragY, setDragY] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
   const [startY, setStartY] = useState(0);
+  const isReinforceMode = stepStatus === 'submitted';
 
   useEffect(() => {
     if (!isOpen) {
@@ -79,9 +85,16 @@ export default function KenAIBottomSheet({ isOpen, onClose }: KenAIBottomSheetPr
           </div>
         </div>
 
-        {/* Chat Content */}
-        <div className="h-[calc(90vh-80px)]">
-          <KenAIChat isOpen={true} />
+        {/* Chat + подсказки */}
+        <div className="h-[calc(90vh-80px)] overflow-y-auto">
+          <div className="px-4 pb-4">
+            <KenAIChat isOpen={true} />
+          </div>
+          <div className="space-y-4 px-4 pb-6">
+            <ExamplesSection />
+            <TemplatesSection />
+            {isReinforceMode && <QuickChecks />}
+          </div>
         </div>
       </div>
     </div>
